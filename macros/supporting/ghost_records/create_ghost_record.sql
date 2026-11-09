@@ -18,7 +18,28 @@
 {%- set source_str = var('system_record_value', 'AUTOMATE_DV_SYSTEM') -%}
 {%- set enable_native_hashes = var('enable_native_hashes', false) -%}
 
-{%- set columns_in_source = adapter.get_columns_in_relation(ref(source_model)) -%}
+{%- set source_relation = ref(source_model) -%}
+
+{#- In dbt unit tests (and for ephemeral models) ref() resolves to a CTE named
+    '__dbt__cte__<alias>', which has no catalogue entry, so its columns can't be read.
+    The graph is not available while rendering a unit test, so fall back to a relation
+    with the same alias in the current model's database and schema. -#}
+{%- set cte_prefix = '__dbt__cte__' -%}
+{%- if source_relation.is_cte and source_relation.identifier.startswith(cte_prefix) -%}
+    {%- set source_relation = adapter.get_relation(database=model.database,
+                                                   schema=model.schema,
+                                                   identifier=source_relation.identifier[cte_prefix | length:]) -%}
+{%- endif -%}
+
+{%- set columns_in_source = adapter.get_columns_in_relation(source_relation) if source_relation else [] -%}
+
+{%- if execute and columns_in_source | length == 0 -%}
+    {{- exceptions.raise_compiler_error(
+        "create_ghost_record: could not read the columns of '" ~ source_model ~ "'. "
+        ~ "Ghost records take their column types from the source model, so it must exist "
+        ~ "as a table or view (e.g. dbt run --select " ~ source_model ~ " --empty). "
+        ~ "In dbt unit tests it must also be in the same database and schema as the model under test.") -}}
+{%- endif -%}
 {%- set src_hashdiff_name = src_hashdiff['source_column'] | default(src_hashdiff) -%}
 {%- set col_definitions = [] -%}
 
