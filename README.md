@@ -1,15 +1,34 @@
 <div align="center">
-  <img src="https://user-images.githubusercontent.com/25080503/237990810-ab2e14cf-a449-47ac-8c72-6f0857816194.png#gh-light-mode-only" alt="AutomateDV">
-  <img src="https://user-images.githubusercontent.com/25080503/237990915-6afbeba8-9e80-44cb-a57b-5b5966ab5c02.png#gh-dark-mode-only" alt="AutomateDV">
+  <picture>
+    <source
+      srcset="https://user-images.githubusercontent.com/25080503/237990915-6afbeba8-9e80-44cb-a57b-5b5966ab5c02.png"
+      media="(prefers-color-scheme: dark)"
+    />
+    <source
+      srcset="https://user-images.githubusercontent.com/25080503/237990810-ab2e14cf-a449-47ac-8c72-6f0857816194.png"
+      media="(prefers-color-scheme: light)"
+    />
+    <img 
+      src="https://user-images.githubusercontent.com/25080503/237990810-ab2e14cf-a449-47ac-8c72-6f0857816194.png"
+      alt="AutomateDV"
+    />
+  </picture>
 
-  [![Documentation Status](https://img.shields.io/badge/docs-stable-blue)](https://automate-dv.readthedocs.io/en/stable/?badge=stable)
+  [![Documentation Status](https://img.shields.io/badge/docs-Click_Here-blue)](https://automate-dv.readthedocs.io/en/stable/?badge=stable)
   [![Slack](https://img.shields.io/badge/Slack-Join-yellow?style=flat&logo=slack)](https://join.slack.com/t/dbtvault/shared_invite/enQtODY5MTY3OTIyMzg2LWJlZDMyNzM4YzAzYjgzYTY0MTMzNTNjN2EyZDRjOTljYjY0NDYyYzEwMTlhODMzNGY3MmU2ODNhYWUxYmM2NjA)
 </div>
 <div align="center">
-  
-  [![dbt Versions](https://img.shields.io/badge/compatible%20dbt%20versions-%3E=1.4%20%3C=1.8.x-orange?logo=dbt)](https://automate-dv.readthedocs.io/en/latest/versions/)
+
+  [![dbt Versions](https://img.shields.io/badge/compatible%20dbt%20versions-%3E=1.9.x%20%3C=3.0.0-orange?logo=dbt&style=flat)](https://automate-dv.readthedocs.io/en/latest/versions/)
 
 </div>
+
+<div align="center">
+
+  [![dbt Fusion](https://img.shields.io/badge/dbt_Fusion-Compatible-orange?logo=dbt&style=flat)](https://docs.getdbt.com/docs/fusion/supported-features#package-support)      
+
+</div>
+
 
 [Changelog and past doc versions](https://automate-dv.readthedocs.io/en/latest/changelog/)
 
@@ -36,12 +55,16 @@ Learn quickly with our worked example:
 
 ## Supported platforms:
 
-[Platform support matrix](https://automate-dv.readthedocs.io/en/latest/platform_support/
+[Platform support matrix](https://automate-dv.readthedocs.io/en/latest/platform_support/)
 
 ## Installation
 
 Check [dbt Hub](https://hub.getdbt.com/Datavault-UK/automate_dv/latest/) for the latest installation instructions, 
 or [read the docs](https://docs.getdbt.com/docs/build/packages) for more information on installing packages.
+
+## Documentation
+
+[![ReadTheDocs](https://img.shields.io/badge/Documentation-90569D?style=for-the-badge&logo=readthedocs&logoColor=white)](https://automate-dv.readthedocs.io/en/latest/)
 
 ## Usage
 
@@ -71,12 +94,8 @@ Talk to our developers and other members of our growing community, get support a
 
 ## Social 
 
-[![Twitter Follow](https://img.shields.io/badge/Twitter-1DA1F2?style=for-the-badge&logo=twitter&logoColor=white)](https://twitter.com/Automate_DV)
-
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/showcase/automate-dv/)
-
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedIn&logoColor=white)](https://www.linkedin.com/showcase/automate-dv/)
 [![Youtube](https://img.shields.io/badge/YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/@AutomateDV)
-
 
 ## Awards
 

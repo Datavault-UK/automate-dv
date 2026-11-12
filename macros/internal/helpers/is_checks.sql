@@ -1,27 +1,30 @@
 /*
- * Copyright (c) Business Thinking Ltd. 2019-2024
+ * Copyright (c) Business Thinking Ltd. 2019-2026
  * This software includes code developed by the AutomateDV (f.k.a dbtvault) Team at Business Thinking Ltd. Trading as Datavault
  */
 
 {%- macro is_list(obj, empty_is_false=false) -%}
+    {%- if obj is not defined -%}
+        {%- do return(false) -%}
 
-    {%- if obj is iterable and obj is not string and obj is not mapping -%}
-        {%- if obj is none and obj is undefined and not obj and empty_is_false -%}
+    {%- elif obj is iterable and obj is not string and obj is not mapping -%}
+
+        {%- if empty_is_false and (obj | length == 0) -%}
             {%- do return(false) -%}
+        {%- else -%}
+            {%- do return(true) -%}
         {%- endif -%}
 
-        {%- do return(true) -%}
     {%- else -%}
         {%- do return(false) -%}
     {%- endif -%}
-
 {%- endmacro -%}
 
 
 
 {%- macro is_nothing(obj) -%}
 
-    {%- if obj is none or obj is undefined or not obj or automate_dv.is_list(obj, empty_is_false=true) -%}
+    {%- if obj is not defined or not obj -%}
         {%- do return(true) -%}
     {%- else -%}
         {%- do return(false) -%}
@@ -32,18 +35,11 @@
 
 
 {%- macro is_something(obj) -%}
-
-    {%- if obj is not none and obj is defined and obj -%}
-        {#- if an empty list, do not consider the object something -#}
-        {% if automate_dv.is_list(empty_is_false=true) %}
-            {%- do return(true) -%}
-        {%- else -%}
-            {%- do return(false) -%}
-        {%- endif -%}
+    {%- if obj is defined and obj -%}
+        {%- do return(true) -%}
     {%- else -%}
         {%- do return(false) -%}
     {%- endif -%}
-
 {%- endmacro -%}
 
 

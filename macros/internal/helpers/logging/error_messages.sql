@@ -1,5 +1,5 @@
 /*
- * Copyright (c) Business Thinking Ltd. 2019-2024
+ * Copyright (c) Business Thinking Ltd. 2019-2026
  * This software includes code developed by the AutomateDV (f.k.a dbtvault) Team at Business Thinking Ltd. Trading as Datavault
  */
 
@@ -90,6 +90,18 @@
             This is because they are not currently fit-for-purpose and need significant usability
             and peformance improvements, as well as a design overhaul.
             Improved implementations will be released in a future version of AutomateDV.
+    {%- endset -%}
+
+    {%- do automate_dv.log_warning(message) -%}
+{%- endmacro -%}
+
+
+{%- macro t_link_deprecation_warning() -%}
+
+    {%- set message -%}
+        DEPRECATED: Since AutomateDV v0.11.5, the t_link() macro is now deprecated in favour of the new nh_link() macro.
+        Functionality remains identical, and it is simply a rename to be in-line with the latest Data Vault naming standards.
+        The t_link() macro will be removed in a future version, but for now functions as an alias for backwards compatibility.
     {%- endset -%}
 
     {%- do automate_dv.log_warning(message) -%}

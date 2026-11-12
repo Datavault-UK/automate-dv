@@ -1,5 +1,5 @@
 /*
- * Copyright (c) Business Thinking Ltd. 2019-2024
+ * Copyright (c) Business Thinking Ltd. 2019-2026
  * This software includes code developed by the AutomateDV (f.k.a dbtvault) Team at Business Thinking Ltd. Trading as Datavault
  */
 
@@ -38,17 +38,7 @@
 
 {%- macro databricks__standard_column_wrapper(hash_content_casing) -%}
 
-    {%- if hash_content_casing == 'upper' -%}
-        {%- set standardise -%}
-            NULLIF(UPPER(TRIM(CAST([EXPRESSION] AS {{ automate_dv.type_string(is_hash=true) }}))), '')
-        {%- endset -%}
-    {%- else -%}
-        {%- set standardise -%}
-            NULLIF(TRIM(CAST([EXPRESSION] AS {{ automate_dv.type_string(is_hash=true) }})), '')
-        {%- endset -%}
-    {%- endif -%}
-
-    {% do return(standardise) -%}
+{%- do return(automate_dv.default__standard_column_wrapper(hash_content_casing=hash_content_casing)) -%}
 
 {%- endmacro -%}
 
