@@ -20,8 +20,6 @@
 
 {%- set source_relation = automate_dv.ghost_record_source_relation(source_model=source_model) -%}
 
-{#- A unit test can override ghost_record_source_relation with a string:
-    'identifier', 'schema.identifier' or 'database.schema.identifier' -#}
 {%- if source_relation is string -%}
     {%- set parts = source_relation.split('.') -%}
     {%- set source_relation = adapter.get_relation(database=(parts[-3] if parts | length > 2 else model.database),
