@@ -1,5 +1,5 @@
 /*
- * Copyright (c) Business Thinking Ltd. 2019-2024
+ * Copyright (c) Business Thinking Ltd. 2019-2026
  * This software includes code developed by the AutomateDV (f.k.a dbtvault) Team at Business Thinking Ltd. Trading as Datavault
  */
 
@@ -17,7 +17,7 @@
 {%- macro default__lat_sat(src_pk, src_eff, source_model) -%}
 
 SELECT ls.*
-FROM {{ source_model }} AS ls
+FROM {{ ref(source_model) }} AS ls
 QUALIFY ROW_NUMBER() OVER (
     PARTITION BY {{ automate_dv.prefix([src_pk], 'ls') }}
     ORDER BY {{ automate_dv.prefix([src_eff], 'ls') }} DESC NULLS LAST
