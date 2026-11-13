@@ -20,7 +20,7 @@ SELECT ls.*
 FROM {{ source_model }} AS ls
 QUALIFY ROW_NUMBER() OVER (
     PARTITION BY {{ automate_dv.prefix([src_pk], 'ls') }}
-    ORDER BY {{ automate_dv.prefix([src_eff], 'ls') }} DESC, {{ automate_dv.prefix([src_ldts], 'ls') }} DESC
+    ORDER BY {{ automate_dv.prefix([src_eff], 'ls') }} DESC NULLS LAST, {{ automate_dv.prefix([src_ldts], 'ls') }} DESC NULLS LAST
 ) = 1
 
 {%- endmacro -%}
