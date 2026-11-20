@@ -7,8 +7,10 @@
 
     {%- set available_case_configs = ['upper', 'disabled'] -%}
 
+    {#- Hashdiffs follow hash_content_casing unless hashdiff_content_casing is set,
+        so projects that already disable hash casing keep the same hashdiffs. -#}
     {%- if is_hashdiff -%}
-        {%- set casing = var('hashdiff_content_casing', 'upper') -%}
+        {%- set casing = var('hashdiff_content_casing', var('hash_content_casing', 'upper')) -%}
         {%- set casing_var_name = 'hashdiff_content_casing' -%}
     {%- else -%}
         {%- set casing = var('hash_content_casing', 'upper') -%}
