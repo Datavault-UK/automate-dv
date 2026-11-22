@@ -52,6 +52,14 @@
 
 {%- endmacro -%}
 
+{%- macro postgres__binary_ghost(alias, hash) -%}
+
+    {#- CAST('00...' AS BYTEA) stores the characters, not zero bytes, so decode the zero string from hex -#}
+    {%- set zero_string = automate_dv.repeat('0', automate_dv.get_hash_string_length(hash)) -%}
+    {{- automate_dv.cast_binary(column_str="DECODE('{}', 'hex')".format(zero_string), alias=alias, quote=false) -}}
+
+{%- endmacro -%}
+
 {%- macro sqlserver__binary_ghost(alias, hash) -%}
     {%- if hash == 'md5' -%}
         {%- set zero_string_size = 16 %}
