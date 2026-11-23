@@ -18,16 +18,16 @@
         {%- if columns[col] is mapping and columns[col].is_hashdiff -%}
 
             {{- automate_dv.hash(columns=columns[col]['columns'],
-                              alias=col,
-                              is_hashdiff=columns[col]['is_hashdiff'],
-                              columns_to_escape=columns_to_escape) -}}
+                                 alias=col,
+                                 is_hashdiff=columns[col]['is_hashdiff'],
+                                 columns_to_escape=columns_to_escape) -}}
 
         {%- elif columns[col] is not mapping -%}
 
             {{- automate_dv.hash(columns=columns[col],
-                              alias=col,
-                              is_hashdiff=false,
-                              columns_to_escape=columns_to_escape) -}}
+                                 alias=col,
+                                 is_hashdiff=false,
+                                 columns_to_escape=columns_to_escape) -}}
 
         {%- elif columns[col] is mapping and not columns[col].is_hashdiff -%}
 

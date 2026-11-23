@@ -3,14 +3,14 @@
  * This software includes code developed by the AutomateDV (f.k.a dbtvault) Team at Business Thinking Ltd. Trading as Datavault
  */
 
-{%- macro null_expression(column_str) -%}
+{%- macro null_expression(column_str, is_hashdiff=false) -%}
 
     {%- if execute and not column_str -%}
         {%- do exceptions.raise_compiler_error("Must provide a column_str argument to null expression macro!") -%}
     {%- endif -%}
 
     {%- set null_placeholder_string = var('null_placeholder_string', '^^') -%}
-    {%- set standardise = automate_dv.standard_column_wrapper() %}
+    {%- set standardise = automate_dv.standard_column_wrapper(is_hashdiff=is_hashdiff) %}
 
     {{ return(adapter.dispatch('null_expression', 'automate_dv')(standardise=standardise, column_str=column_str, null_placeholder_string=null_placeholder_string)) }}
 {%- endmacro %}

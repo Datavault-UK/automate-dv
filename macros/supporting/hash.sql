@@ -10,7 +10,7 @@
     {%- endif -%}
 
     {{- adapter.dispatch('hash', 'automate_dv')(columns=columns, alias=alias,
-                                             is_hashdiff=is_hashdiff, columns_to_escape=columns_to_escape) -}}
+                                                is_hashdiff=is_hashdiff, columns_to_escape=columns_to_escape) -}}
 
 {%- endmacro %}
 
@@ -22,7 +22,7 @@
 
 {%- set hash_alg = automate_dv.select_hash_alg(hash) -%}
 
-{%- set standardise = automate_dv.standard_column_wrapper() %}
+{%- set standardise = automate_dv.standard_column_wrapper(is_hashdiff=is_hashdiff) %}
 
 {#- Alpha sort columns before hashing if a hashdiff -#}
 {%- if is_hashdiff and automate_dv.is_list(columns) -%}
@@ -56,7 +56,7 @@
 
         {%- set column_str = automate_dv.as_constant(column) -%}
 
-        {%- set column_expression = automate_dv.null_expression(column_str) -%}
+        {%- set column_expression = automate_dv.null_expression(column_str, is_hashdiff=is_hashdiff) -%}
 
         {%- do all_null.append(null_placeholder_string) -%}
         {%- do processed_columns.append(column_expression) -%}

@@ -32,7 +32,12 @@ CONCAT(
 
 {%- macro sqlserver__concat_ws(string_list, separator="||") -%}
 
-    {{ automate_dv.default__concat_ws(string_list=string_list, separator=separator) }}
+    {#- SQL Server's CONCAT_WS needs at least two strings to join; one string joins to itself -#}
+    {%- if string_list | length == 1 -%}
+        {{ string_list[0] }}
+    {%- else -%}
+        {{ automate_dv.default__concat_ws(string_list=string_list, separator=separator) }}
+    {%- endif -%}
 
 {%- endmacro -%}
 
