@@ -30,7 +30,7 @@
 {%- set satellite_count = src_satellite.keys() | list | length %}
 {%- set stage_count = source_model | length %}
 
-{%- if execute -%}
+{%- if automate_dv.is_building_model() -%}
     {%- do dbt_utils.log_info('Loading {} from {} source(s) and {} satellite(s)'.format("{}.{}.{}".format(this.database, this.schema, this.identifier),
                                                                                         stage_count, satellite_count)) -%}
 {%- endif %}

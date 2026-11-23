@@ -28,6 +28,18 @@
 {% endmacro %}
 
 
+{#- True only while a model is being built: dbt run, build or retry, and not a unit test (whose node is
+    materialised as 'unit'). Use it for messages about loading a table, which mean nothing under test, compile,
+    show, list or docs. -#}
+{%- macro is_building_model() -%}
+
+    {%- set which = invocation_args_dict.get('which') if invocation_args_dict is defined else none -%}
+
+    {%- do return(execute and which in ['run', 'build', 'retry'] and config.get('materialized') != 'unit') -%}
+
+{%- endmacro -%}
+
+
 {%- macro log_warning(message) -%}
 
     {%- set message = automate_dv.wrap_message(message) -%}
