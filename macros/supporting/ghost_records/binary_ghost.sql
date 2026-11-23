@@ -52,6 +52,28 @@
 
 {%- endmacro -%}
 
+{%- macro databricks__binary_ghost(alias, hash) -%}
+
+    {%- set enable_native_hashes = var('enable_native_hashes', false) -%}
+
+    {#- CAST('00...' AS BINARY) takes the string's UTF-8 bytes on Databricks, so native (BINARY) hashes need UNHEX -#}
+    {%- if enable_native_hashes -%}
+        {%- set zero_string = automate_dv.repeat('0', automate_dv.get_hash_string_length(hash)) -%}
+        {{- automate_dv.cast_binary(column_str="UNHEX('{}')".format(zero_string), alias=alias, quote=false) -}}
+    {%- else -%}
+        {{- automate_dv.default__binary_ghost(alias=alias, hash=hash) -}}
+    {%- endif -%}
+
+{%- endmacro -%}
+
+{%- macro postgres__binary_ghost(alias, hash) -%}
+
+    {#- CAST('00...' AS BYTEA) stores the characters, not zero bytes, so decode the zero string from hex -#}
+    {%- set zero_string = automate_dv.repeat('0', automate_dv.get_hash_string_length(hash)) -%}
+    {{- automate_dv.cast_binary(column_str="DECODE('{}', 'hex')".format(zero_string), alias=alias, quote=false) -}}
+
+{%- endmacro -%}
+
 {%- macro sqlserver__binary_ghost(alias, hash) -%}
     {%- if hash == 'md5' -%}
         {%- set zero_string_size = 16 %}
