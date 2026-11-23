@@ -49,12 +49,12 @@
 {%- set all_columns = automate_dv.expand_column_list([src_pk, src_hashdiff_name, src_payload, src_extra_columns,
                                                       src_eff, src_ldts, src_source]) | list -%}
 
-{%- if target.type == 'bigquery' and not enable_native_hashes -%}
+{#- Only when a model is built: compiling a ghost record (e.g. once per unit test) shouldn't repeat it -#}
+{%- if target.type == 'bigquery' and not enable_native_hashes and automate_dv.is_building_model() -%}
     {%- set warning_message -%}
-    WARNING: In AutomateDV v0.10.2 and earlier, BigQuery used the STRING data type for hashes.
-          If native hashes are disabled for BigQuery, all columns in the src_pk and src_hashdiff
-          parameters will use a string of zeros (0000...) instead of the correct hash data type.
-          To resolve this, enable native hashes at your earliest convenience.
+    BigQuery hashes are STRING by default, so this ghost record's src_pk and src_hashdiff columns
+          are the text '0000...' rather than zero bytes.
+          We recommend native (BYTES) hashes: set the enable_native_hashes var to true.
     {%- endset -%}
     {%- do automate_dv.log_warning(warning_message) -%}
 {%- endif -%}
