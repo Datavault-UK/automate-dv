@@ -9,8 +9,9 @@ first so we can agree on the approach before you spend time on it.
 - Open a pull request against `master` on this repository.
 
 This repository is published from our internal development repository. When we accept a pull request, we bring the
-change across, test it on every supported platform (Snowflake, Databricks, Google BigQuery, Postgres and Microsoft
-SQL Server), and release it in the next version, crediting you in the release notes.
+change across, test it, and release it in the next version, crediting you in the release notes.
+
+We're making changes behind the scenes to make contributing smoother and more direct, so this process will get simpler.
 
 ## We'd love to hear from you
 
