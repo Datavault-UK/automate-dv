@@ -45,22 +45,15 @@
 {%- endif -%}
 
 {%- set hash = var('hash', 'MD5') -%}
-{%- set enable_native_hashes = var('enable_native_hashes', false) -%}
 
 {%- if not enable_ghost_record -%}
 
     {#- Setting ghost values to replace NULLs -#}
     {%- set ghost_date = '1900-01-01 00:00:00.000000' -%}
-    {%- set ghost_pk = automate_dv.repeat('0', automate_dv.get_hash_string_length(hash)) -%}
-
-    {%- if target.type == 'bigquery' -%}
-        {%- if enable_native_hashes -%}
-            {%- set ghost_pk = "FROM_HEX({})".format(ghost_pk) -%}
-        {%- endif -%}
-    {%- endif -%}
+    {#- binary_ghost builds the all-zero key for each platform, including native hashes (FROM_HEX/UNHEX) -#}
+    {%- set ghost_pk = automate_dv.binary_ghost(none, hash | lower) -%}
     {%- if target.type == 'sqlserver' -%}
         {%- set ghost_date = '1900-01-01 00:00:00.000' -%}
-        {%- set ghost_pk = "REPLICATE({}, {})".format('0', automate_dv.get_hash_string_length(hash)) -%}
     {%- endif -%}
 {%- endif -%}
 
@@ -113,11 +106,7 @@ backfill AS (
         {%- else %}
 
         COALESCE(MAX({{ sat_name | lower ~ '_src' }}.{{ sat_pk }}),
-                 {% if enable_native_hashes %}
-                 {{ ghost_pk }}
-                 {% else %}
-                 {{ automate_dv.cast_binary(column_str=ghost_pk, quote=true) }})
-                 {% endif %}
+                 {{ ghost_pk }})
         AS {{ sat_name }}_{{ sat_pk_name }},
 
         COALESCE(MAX({{ sat_name | lower ~ '_src' }}.{{ sat_ldts }}),
@@ -181,7 +170,7 @@ new_rows AS (
         {%- else %}
 
         COALESCE(MAX({{ sat_name | lower ~ '_src' }}.{{ sat_pk }}),
-                 {{ automate_dv.cast_binary(column_str=ghost_pk, quote=true) }})
+                 {{ ghost_pk }})
         AS {{ sat_name }}_{{ sat_pk_name }},
 
         COALESCE(MAX({{ sat_name | lower ~ '_src' }}.{{ sat_ldts }}),
