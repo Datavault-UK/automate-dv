@@ -3,19 +3,29 @@
  * This software includes code developed by the AutomateDV (f.k.a dbtvault) Team at Business Thinking Ltd. Trading as Datavault
  */
 
-{%- macro standard_column_wrapper() -%}
+{%- macro standard_column_wrapper(is_hashdiff=false) -%}
 
-    {%- set hash_content_casing = var('hash_content_casing', 'upper') -%}
     {%- set available_case_configs = ['upper', 'disabled'] -%}
 
-    {%- if execute and (hash_content_casing | lower) not in available_case_configs  -%}
-        {%- do exceptions.raise_compiler_error("Must provide a valid casing config for hash_content_casing.
+    {#- Hashdiffs follow hash_content_casing unless hashdiff_content_casing is set,
+        so projects that already disable hash casing keep the same hashdiffs. -#}
+    {%- if is_hashdiff -%}
+        {%- set casing = var('hashdiff_content_casing', var('hash_content_casing', 'upper')) -%}
+        {%- set casing_var_name = 'hashdiff_content_casing' -%}
+    {%- else -%}
+        {%- set casing = var('hash_content_casing', 'upper') -%}
+        {%- set casing_var_name = 'hash_content_casing' -%}
+    {%- endif -%}
+
+    {%- if execute and (casing | lower) not in available_case_configs  -%}
+        {%- do exceptions.raise_compiler_error("Must provide a valid casing config for {}.
                                                 '{}' was provided. Can be one of {} (case insensitive)".format(
-                                                                                hash_content_casing,
+                                                                                casing_var_name,
+                                                                                casing,
                                                                                 available_case_configs | join(','))) -%}
     {%- endif -%}
 
-    {{ return(adapter.dispatch('standard_column_wrapper', 'automate_dv')(hash_content_casing=hash_content_casing | lower)) }}
+    {{ return(adapter.dispatch('standard_column_wrapper', 'automate_dv')(hash_content_casing=casing | lower)) }}
 {%- endmacro %}
 
 
