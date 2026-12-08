@@ -19,7 +19,7 @@
 
 [Changelog and past doc versions](https://automate-dv.readthedocs.io/en/latest/changelog/)
 
-# AutomateDV by Business Thinking
+# AutomateDV by [Business Thinking](https://www.business-thinking.com)
 
 Build your own Data Vault data warehouse! AutomateDV is a free to use dbt package that generates & executes the ETL you need to run a Data Vault 2.0 Data Warehouse on your data platform.
 
